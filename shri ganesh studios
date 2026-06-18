@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Ganesh Studio — Cinematic Wedding Films · Rajkot</title>
+<meta name="description" content="Shree Ganesh Studio. Wedding Photography & Films. Candid · Traditional · Cinematic. Rajkot, Gujarat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0C0B09;
+  --ink-2:#1A1814;
+  --ink-3:#2C2922;
+  --smoke:#F7F4EF;
+  --cream:#EDE8DF;
+  --parchment:#E2D9CC;
+  --gold:#C8863A;
+  --gold-lt:#DFA560;
+  --gold-pale:#F5EAD8;
+  --gold-deep:#9A6020;
+  --white:#FDFCF9;
+  --serif:'Playfair Display',Georgia,serif;
+  --body:'Inter',system-ui,sans-serif;
+  --thin:'Cormorant',Georgia,serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease2:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--smoke);font-family:var(--body);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--gold);}
+
+/* ─── LOADER ─── */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s var(--ease),visibility 1s;}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none;}
+.ld-emblem{width:72px;height:72px;border:1px solid rgba(200,134,58,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:2.5rem;position:relative;}
+.ld-emblem::before{content:'';position:absolute;inset:-8px;border:1px solid rgba(200,134,58,.1);border-radius:50%;animation:pulseRing 2s ease infinite;}
+.ld-emblem svg{width:34px;height:34px;color:var(--gold);}
+.ld-studio{font-family:var(--serif);font-size:.95rem;letter-spacing:.55em;text-transform:uppercase;color:var(--smoke);opacity:.7;margin-bottom:.6rem;}
+.ld-sub{font-size:.55rem;letter-spacing:.6em;text-transform:uppercase;color:var(--gold);margin-bottom:3rem;}
+.ld-progress{width:120px;height:1px;background:rgba(200,134,58,.15);overflow:hidden;position:relative;}
+.ld-fill{height:100%;width:0;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:ldslide 2.4s var(--ease) forwards;}
+@keyframes ldslide{0%{width:0;transform:translateX(0)}60%{width:100%}100%{width:100%;opacity:0}}
+@keyframes pulseRing{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.5;transform:scale(1.06)}}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;transition:all .5s var(--ease);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:2.2rem 5vw;transition:padding .4s var(--ease),background .4s,border-color .4s;border-bottom:1px solid transparent;}
+nav.scrolled .nav-inner{padding:1.2rem 5vw;background:rgba(12,11,9,.92);backdrop-filter:blur(24px);border-color:rgba(200,134,58,.12);}
+.nav-logo{display:flex;flex-direction:column;gap:.25rem;}
+.nav-logo strong{font-family:var(--serif);font-size:1.1rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--white);}
+.nav-logo span{font-size:.48rem;letter-spacing:.65em;text-transform:uppercase;color:var(--gold);}
+.nav-links{display:flex;gap:2.8rem;list-style:none;}
+.nav-links a{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,244,239,.55);transition:color .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;padding:.65rem 1.8rem;border:1px solid rgba(200,134,58,.4);color:var(--gold);transition:all .3s;}
+.nav-cta:hover{background:var(--gold);color:var(--ink);}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+.burger span{display:block;width:20px;height:1px;background:var(--smoke);transition:.4s;}
+
+/* ─── DRAWER ─── */
+.drawer{position:fixed;inset:0;z-index:700;background:var(--ink-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;transform:translateX(100%);transition:transform .6s var(--ease);}
+.drawer.open{transform:none;}
+.drawer a{font-family:var(--serif);font-size:2.4rem;font-weight:400;color:var(--smoke);letter-spacing:.05em;transition:color .3s;}
+.drawer a:hover{color:var(--gold);}
+
+/* ─── HERO ─── */
+#hero{position:relative;height:100svh;min-height:680px;display:grid;grid-template-columns:1fr 480px;overflow:hidden;}
+.hero-visual{position:relative;overflow:hidden;}
+.hero-visual img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);animation:hzoom 18s var(--ease) forwards;filter:brightness(.75) saturate(1.1);}
+@keyframes hzoom{to{transform:scale(1);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(12,11,9,.3) 0%,transparent 60%),linear-gradient(to top,rgba(12,11,9,.7) 0%,transparent 45%);}
+.hero-badge{position:absolute;top:3rem;left:3rem;display:flex;align-items:center;gap:.9rem;opacity:0;animation:fadeUp .8s 2.8s var(--ease) forwards;}
+.hero-badge-line{width:28px;height:1px;background:var(--gold);}
+.hero-badge span{font-size:.52rem;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);}
+.hero-scroll-hint{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.7rem;opacity:0;animation:fadeUp .8s 3.8s var(--ease) forwards;}
+.hero-scroll-hint span{font-size:.48rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(247,244,239,.35);}
+.hs-line{width:1px;height:52px;background:linear-gradient(to bottom,transparent,rgba(200,134,58,.6),transparent);animation:linepulse 2.5s ease infinite;}
+@keyframes linepulse{0%,100%{opacity:.3}50%{opacity:1}}
+.hero-stat-float{position:absolute;bottom:14%;left:4%;background:rgba(12,11,9,.7);backdrop-filter:blur(20px);border:1px solid rgba(200,134,58,.2);padding:1.1rem 1.6rem;opacity:0;animation:fadeUp .9s 3.2s var(--ease) forwards;}
+.hero-stat-float .n{font-family:var(--serif);font-size:2.2rem;font-weight:400;color:var(--white);line-height:1;}
+.hero-stat-float .l{font-size:.5rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-top:.25rem;}
+/* Right panel */
+.hero-panel{background:var(--ink-2);display:flex;flex-direction:column;justify-content:flex-end;padding:5.5rem 3.5rem;position:relative;overflow:hidden;}
+.hero-panel::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.hero-panel::after{content:'';position:absolute;bottom:0;right:0;width:200px;height:200px;border:1px solid rgba(200,134,58,.06);border-radius:50%;transform:translate(40%,40%);}
+.hero-kicker{font-size:.52rem;letter-spacing:.65em;text-transform:uppercase;color:var(--gold);margin-bottom:3rem;display:flex;align-items:center;gap:1.2rem;opacity:0;animation:fadeUp .8s 2.5s var(--ease) forwards;}
+.hero-kicker::before{content:'';width:22px;height:1px;background:var(--gold);}
+.hero-h1{font-family:var(--serif);font-size:clamp(2.6rem,4vw,4.5rem);font-weight:400;line-height:.96;letter-spacing:-.01em;color:var(--white);margin-bottom:2.2rem;opacity:0;animation:fadeUp 1s 2.7s var(--ease) forwards;}
+.hero-h1 em{display:block;font-style:italic;color:var(--gold-lt);}
+.hero-h1 .thin{font-family:var(--thin);font-size:clamp(1.8rem,3vw,3rem);font-weight:300;font-style:italic;display:block;letter-spacing:.03em;}
+.hero-desc{font-size:.82rem;line-height:1.95;color:rgba(247,244,239,.45);max-width:310px;margin-bottom:3.5rem;opacity:0;animation:fadeUp .9s 2.9s var(--ease) forwards;}
+.hero-actions{display:flex;flex-direction:column;gap:1rem;opacity:0;animation:fadeUp .9s 3.1s var(--ease) forwards;}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.9rem;background:var(--gold);color:var(--ink);font-size:.62rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;padding:1.1rem 2.2rem;transition:background .35s,transform .35s var(--ease);}
+.btn-primary:hover{background:var(--gold-lt);transform:translateY(-2px);}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(247,244,239,.15);color:rgba(247,244,239,.5);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;padding:1.1rem 2.2rem;transition:border-color .3s,color .3s;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap{padding:1.5rem 0;background:var(--gold);overflow:hidden;white-space:nowrap;}
+.mq-inner{display:inline-flex;gap:4rem;animation:mq 35s linear infinite;}
+.mq-item{font-family:var(--serif);font-size:.78rem;font-style:italic;letter-spacing:.25em;color:var(--ink);display:flex;align-items:center;gap:1.5rem;}
+.mq-diamond{width:5px;height:5px;background:var(--ink);transform:rotate(45deg);flex-shrink:0;opacity:.5;}
+@keyframes mq{to{transform:translateX(-50%);}}
+
+/* ─── SECTION COMMONS ─── */
+.section{padding:9rem 7vw;}
+.s-eyebrow{font-size:.52rem;letter-spacing:.65em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;display:flex;align-items:center;gap:1rem;}
+.s-eyebrow::before{content:'';width:20px;height:1px;background:var(--gold);}
+.s-title{font-family:var(--serif);font-size:clamp(2.4rem,4.5vw,5rem);font-weight:400;line-height:1.02;letter-spacing:-.01em;}
+.s-title em{font-style:italic;color:var(--gold);}
+.s-body{font-size:.88rem;line-height:2;color:rgba(247,244,239,.5);max-width:500px;}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+.reveal.vis{opacity:1;transform:none;}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.32s}.d4{transition-delay:.44s}
+
+/* ─── DIVIDER ─── */
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,134,58,.25),transparent);}
+
+/* ─── ABOUT ─── */
+#about{background:var(--ink-2);}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center;}
+.about-visual{position:relative;}
+.about-main{width:100%;aspect-ratio:4/5;object-fit:cover;filter:brightness(.85) saturate(.9);}
+.about-float{position:absolute;bottom:-7%;right:-7%;width:55%;aspect-ratio:1;object-fit:cover;border:6px solid var(--ink-2);filter:brightness(.9);box-shadow:0 30px 80px rgba(0,0,0,.5);}
+.about-tag{position:absolute;top:2rem;left:-2rem;background:var(--gold);color:var(--ink);font-size:.5rem;letter-spacing:.5em;text-transform:uppercase;padding:.8rem 1.2rem;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;}
+.about-quote{font-family:var(--thin);font-size:clamp(1.1rem,1.8vw,1.55rem);font-style:italic;font-weight:300;line-height:1.7;color:var(--gold-lt);border-left:2px solid var(--gold);padding-left:2rem;margin:2.8rem 0;}
+.about-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.8rem;padding-top:2.8rem;border-top:1px solid rgba(200,134,58,.15);}
+.about-meta-item span:first-child{font-size:.48rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.4rem;}
+.about-meta-item span:last-child{font-family:var(--serif);font-size:1.05rem;color:var(--smoke);}
+
+/* ─── STORIES ─── */
+#stories{background:var(--ink);padding-bottom:0;}
+.stories-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5rem;flex-wrap:wrap;gap:2rem;}
+.stories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.story-card{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ink-3);cursor:pointer;group:true;}
+.story-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s;filter:brightness(.65) saturate(.75);}
+.story-card:hover img{transform:scale(1.1);filter:brightness(.4) saturate(1.2);}
+.story-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,11,9,.98) 0%,rgba(12,11,9,.2) 45%,transparent 70%);display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;}
+.story-num{font-size:.5rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;opacity:.7;}
+.story-title{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--white);line-height:1.15;transition:transform .5s var(--ease);}
+.story-card:hover .story-title{transform:translateY(-4px);}
+.story-action{font-size:.5rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-top:.6rem;opacity:0;transform:translateY(8px);transition:all .4s var(--ease);}
+.story-card:hover .story-action{opacity:1;transform:none;}
+.story-ph{aspect-ratio:3/4;background:var(--ink-3);border:1px solid rgba(200,134,58,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;}
+.story-ph svg{width:28px;height:28px;color:rgba(200,134,58,.2);}
+.story-ph p{font-size:.52rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(200,134,58,.3);text-align:center;line-height:1.8;}
+
+/* ─── LIGHTBOX ─── */
+#lightbox{position:fixed;inset:0;z-index:2000;background:rgba(12,11,9,.97);backdrop-filter:blur(16px);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;}
+#lightbox.open{opacity:1;visibility:visible;}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;padding:1.8rem 3.5rem;border-bottom:1px solid rgba(200,134,58,.1);flex-shrink:0;}
+.lb-info h3{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--white);}
+.lb-info p{font-size:.5rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-top:.25rem;}
+.lb-close{width:44px;height:44px;border:1px solid rgba(247,244,239,.12);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s;}
+.lb-close:hover{border-color:var(--gold);background:rgba(200,134,58,.1);}
+.lb-close svg{width:16px;height:16px;color:var(--smoke);}
+.lb-grid{flex:1;overflow-y:auto;padding:2.5rem 3.5rem;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;align-content:start;}
+.lb-cell{aspect-ratio:3/4;overflow:hidden;background:var(--ink-3);cursor:zoom-in;position:relative;}
+.lb-cell img{width:100%;height:100%;object-fit:cover;filter:brightness(.8);transition:transform .8s var(--ease),filter .5s;}
+.lb-cell:hover img{transform:scale(1.08);filter:brightness(1);}
+.lb-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;border:1px solid rgba(200,134,58,.08);}
+.lb-ph svg{width:22px;height:22px;color:rgba(200,134,58,.18);}
+.lb-ph span{font-size:.5rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(200,134,58,.25);text-align:center;line-height:1.6;}
+
+/* ─── FULLSCREEN ─── */
+#imgViewer{position:fixed;inset:0;z-index:3000;background:rgba(12,11,9,.99);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s;}
+#imgViewer.open{opacity:1;visibility:visible;}
+#imgViewer img{max-width:90vw;max-height:90vh;object-fit:contain;}
+.iv-close{position:absolute;top:2rem;right:2rem;width:44px;height:44px;border:1px solid rgba(255,255,255,.15);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s;}
+.iv-close:hover{border-color:var(--gold);}
+.iv-close svg{width:15px;height:15px;color:var(--smoke);}
+
+/* ─── SIGNATURE MOMENT SECTION ─── */
+#signature{background:var(--ink-2);padding:10rem 0;overflow:hidden;}
+.sig-inner{display:grid;grid-template-columns:1fr 1fr;min-height:70vh;}
+.sig-text{padding:6rem 8vw;display:flex;flex-direction:column;justify-content:center;}
+.sig-visual{position:relative;overflow:hidden;}
+.sig-visual img{width:100%;height:100%;object-fit:cover;filter:brightness(.75) saturate(.9);}
+.sig-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(26,24,20,.6) 0%,transparent 50%);}
+.sig-pull{font-family:var(--thin);font-size:clamp(1.4rem,2.5vw,2.4rem);font-style:italic;line-height:1.55;color:var(--smoke);max-width:460px;}
+.sig-pull strong{font-family:var(--serif);font-style:normal;color:var(--gold);}
+.sig-caption{font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(247,244,239,.3);margin-top:2.5rem;}
+
+/* ─── GALLERY SCROLL ─── */
+#gallery-snap{background:var(--ink);padding:9rem 0;overflow:hidden;}
+.gsnap-head{padding:0 7vw 4.5rem;}
+.gsnap-wrap{position:relative;}
+.gsnap-track{display:flex;gap:6px;animation:gscroll 70s linear infinite;width:max-content;}
+.gsnap-track:hover{animation-play-state:paused;}
+.gsnap-item{flex:0 0 190px;aspect-ratio:4/5;background:var(--ink-3);overflow:hidden;position:relative;}
+.gsnap-item img{width:100%;height:100%;object-fit:cover;filter:brightness(.78);transition:filter .5s;}
+.gsnap-item:hover img{filter:brightness(1);}
+.gsnap-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;}
+.gsnap-ph svg{width:20px;height:20px;color:rgba(200,134,58,.18);}
+.gsnap-ph span{font-size:.46rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(200,134,58,.3);text-align:center;line-height:1.6;}
+.gsnap-fade-l,.gsnap-fade-r{position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;}
+.gsnap-fade-l{left:0;background:linear-gradient(to right,var(--ink),transparent);}
+.gsnap-fade-r{right:0;background:linear-gradient(to left,var(--ink),transparent);}
+@keyframes gscroll{to{transform:translateX(calc(-50% - 3px));}}
+
+/* ─── FILMS ─── */
+#films{background:var(--ink-2);}
+.films-top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:5rem;}
+.films-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.film-card{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--ink);cursor:pointer;}
+.film-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.4) saturate(.6);transition:transform 1.2s var(--ease),filter .6s;}
+.film-card:hover img{transform:scale(1.06);filter:brightness(.25) saturate(1);}
+.film-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.film-play{width:72px;height:72px;border-radius:50%;border:1px solid rgba(200,134,58,.35);display:flex;align-items:center;justify-content:center;transition:all .5s var(--ease);}
+.film-card:hover .film-play{border-color:var(--gold);background:rgba(200,134,58,.15);transform:scale(1.12);}
+.film-play svg{width:22px;height:22px;color:rgba(200,134,58,.6);margin-left:4px;transition:color .4s;}
+.film-card:hover .film-play svg{color:var(--gold);}
+.film-bottom{position:absolute;bottom:0;left:0;right:0;padding:2rem;background:linear-gradient(to top,rgba(12,11,9,1),transparent);}
+.film-title{font-family:var(--serif);font-size:1.05rem;font-weight:400;color:var(--white);}
+.film-sub{font-size:.5rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-top:.3rem;}
+.film-admin{position:absolute;top:1rem;right:1rem;border:1px solid rgba(200,134,58,.2);padding:.3rem .7rem;font-size:.48rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(200,134,58,.5);}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{background:var(--ink);padding-top:9rem;padding-bottom:0;overflow:hidden;}
+.testi-head{padding:0 7vw 5rem;}
+.testi-outer{overflow:hidden;position:relative;padding-bottom:9rem;}
+.testi-track{display:flex;gap:2.5rem;animation:tsroll 45s linear infinite;width:max-content;}
+.testi-track:hover{animation-play-state:paused;}
+.testi-card{flex:0 0 480px;background:var(--ink-2);border:1px solid rgba(200,134,58,.1);padding:3.2rem 3rem 2.8rem;position:relative;flex-shrink:0;}
+.testi-quote-mark{font-family:var(--serif);font-size:5rem;line-height:.5;color:rgba(200,134,58,.12);position:absolute;top:2rem;right:2rem;pointer-events:none;font-style:italic;}
+.testi-text{font-family:var(--thin);font-size:clamp(1rem,1.5vw,1.2rem);font-style:italic;font-weight:300;line-height:1.85;color:rgba(247,244,239,.75);margin-bottom:2.5rem;}
+.testi-author{display:flex;align-items:center;gap:1.2rem;}
+.testi-av{width:46px;height:46px;border-radius:50%;background:rgba(200,134,58,.1);border:1px solid rgba(200,134,58,.3);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;color:var(--gold);flex-shrink:0;}
+.testi-name{font-size:.8rem;color:var(--smoke);font-weight:400;}
+.testi-ev{font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:.2rem;}
+.testi-stars{color:var(--gold);font-size:.68rem;letter-spacing:.08rem;margin-top:.2rem;}
+.testi-fade-l,.testi-fade-r{position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;}
+.testi-fade-l{left:0;background:linear-gradient(to right,var(--ink),transparent);}
+.testi-fade-r{right:0;background:linear-gradient(to left,var(--ink),transparent);}
+@keyframes tsroll{to{transform:translateX(calc(-50% - 1.25rem));}}
+
+/* ─── STATS ─── */
+#stats{background:var(--ink-2);border-top:1px solid rgba(200,134,58,.12);border-bottom:1px solid rgba(200,134,58,.12);padding:5rem 7vw;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{text-align:center;padding:3rem 1rem;border-right:1px solid rgba(200,134,58,.1);}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:var(--serif);font-size:clamp(2.8rem,5vw,5rem);font-weight:400;color:var(--gold);line-height:1;margin-bottom:.6rem;}
+.stat-l{font-size:.5rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(247,244,239,.35);}
+
+/* ─── CONTACT ─── */
+#contact{display:grid;grid-template-columns:1fr 1.1fr;min-height:85vh;padding:0;}
+.contact-vis{position:relative;overflow:hidden;}
+.contact-vis img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.75);}
+.contact-vis-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,11,9,.9) 0%,rgba(12,11,9,.2) 60%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:5rem 4rem;}
+.avail-tag{display:inline-flex;align-items:center;gap:.8rem;border:1px solid rgba(200,134,58,.4);padding:.55rem 1.2rem;font-size:.5rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;width:fit-content;}
+.avail-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.contact-vis-h{font-family:var(--serif);font-size:clamp(1.8rem,3vw,3.8rem);font-weight:400;color:var(--white);line-height:1.2;}
+.contact-vis-h em{font-style:italic;color:var(--gold-lt);}
+.contact-form-side{padding:6rem 5.5vw;display:flex;flex-direction:column;justify-content:center;background:var(--ink-2);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+.fg{display:flex;flex-direction:column;gap:.45rem;}
+.fg label{font-size:.5rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);}
+.fg input,.fg textarea{background:rgba(255,255,255,.03);border:1px solid rgba(200,134,58,.15);color:var(--smoke);font-family:var(--body);font-size:.84rem;font-weight:300;padding:.95rem 1.1rem;outline:none;transition:border-color .3s,background .3s;}
+.fg input:focus,.fg textarea:focus{border-color:rgba(200,134,58,.5);background:rgba(200,134,58,.04);}
+.fg textarea{resize:none;min-height:110px;}
+.ev-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem;}
+.ev-tag{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;padding:.42rem .9rem;border:1px solid rgba(200,134,58,.18);cursor:pointer;transition:all .25s;color:rgba(247,244,239,.4);}
+.ev-tag.sel{background:rgba(200,134,58,.12);border-color:var(--gold);color:var(--gold);}
+.form-submit{margin-top:1.8rem;background:var(--gold);border:none;color:var(--ink);font-family:var(--body);font-size:.62rem;font-weight:500;letter-spacing:.35em;text-transform:uppercase;padding:1.1rem 2.8rem;cursor:pointer;transition:background .35s,transform .35s var(--ease);align-self:flex-start;}
+.form-submit:hover{background:var(--gold-lt);transform:translateY(-2px);}
+.contact-direct{margin-top:2.8rem;padding-top:2.5rem;border-top:1px solid rgba(200,134,58,.12);}
+.contact-direct p{font-size:.5rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.contact-direct a{display:block;font-size:.83rem;color:rgba(247,244,239,.45);margin-bottom:.5rem;transition:color .3s;}
+.contact-direct a:hover{color:var(--gold);}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink);padding:6rem 7vw 3.5rem;border-top:1px solid rgba(200,134,58,.08);}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:5rem;padding-bottom:5rem;border-bottom:1px solid rgba(200,134,58,.08);margin-bottom:3rem;}
+.f-brand{font-family:var(--serif);font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-bottom:.3rem;}
+.f-sub{font-size:.48rem;letter-spacing:.6em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem;}
+.f-desc{font-size:.78rem;color:rgba(247,244,239,.3);line-height:1.9;max-width:260px;}
+.f-socials{display:flex;gap:.6rem;margin-top:2rem;}
+.f-soc{width:38px;height:38px;border:1px solid rgba(247,244,239,.07);display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s;}
+.f-soc:hover{border-color:var(--gold);background:rgba(200,134,58,.08);}
+.f-soc svg{width:13px;height:13px;color:rgba(247,244,239,.4);}
+.f-col h4{font-size:.5rem;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+.f-col ul a{font-size:.78rem;color:rgba(247,244,239,.3);transition:color .3s;}
+.f-col ul a:hover{color:var(--gold);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:.62rem;color:rgba(247,244,239,.2);letter-spacing:.05em;flex-wrap:wrap;gap:.8rem;}
+.footer-bottom a{color:rgba(200,134,58,.6);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  #hero{grid-template-columns:1fr 400px;}
+  .stories-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-main{grid-template-columns:1fr 1fr;gap:3rem;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .stat:nth-child(2){border-right:none;}
+  .stat:nth-child(3){border-top:1px solid rgba(200,134,58,.1);}
+  .stat:nth-child(4){border-top:1px solid rgba(200,134,58,.1);border-right:none;}
+}
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;grid-template-rows:55vh 1fr;}
+  .hero-panel{padding:3.5rem 5vw 4.5rem;}
+  .hero-h1{font-size:2.4rem;}
+  .about-wrap{grid-template-columns:1fr;gap:4rem;}
+  .about-float{display:none;}
+  #contact{grid-template-columns:1fr;}
+  .contact-vis{min-height:52vw;}
+  .sig-inner{grid-template-columns:1fr;}
+  .sig-visual{min-height:55vw;}
+  .burger{display:flex;}
+  .nav-links,.nav-cta{display:none;}
+  .films-grid{grid-template-columns:1fr 1fr;}
+  .lb-grid{grid-template-columns:repeat(3,1fr);padding:1.5rem 2rem;}
+}
+@media(max-width:640px){
+  .section{padding:6rem 5vw;}
+  .stories-grid{grid-template-columns:1fr 1fr;}
+  .films-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr;}
+  .testi-card{flex:0 0 85vw;}
+  .lb-grid{grid-template-columns:repeat(2,1fr);}
+  .gsnap-item{flex:0 0 150px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-emblem">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="20" cy="20" r="14"/>
+      <path d="M20 10 L20 30 M10 20 L30 20" stroke-width=".8" opacity=".4"/>
+      <circle cx="20" cy="20" r="4" fill="currentColor" opacity=".6"/>
+    </svg>
+  </div>
+  <div class="ld-studio">Shree Ganesh Studio</div>
+  <div class="ld-sub">See The World Differently</div>
+  <div class="ld-progress"><div class="ld-fill"></div></div>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <a href="#about" onclick="closeDrawer()">About</a>
+  <a href="#stories" onclick="closeDrawer()">Stories</a>
+  <a href="#gallery-snap" onclick="closeDrawer()">Gallery</a>
+  <a href="#films" onclick="closeDrawer()">Films</a>
+  <a href="#contact" onclick="closeDrawer()">Book Now</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <strong>Shree Ganesh Studio</strong>
+      <span>See The World Differently</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#gallery-snap">Gallery</a></li>
+      <li><a href="#films">Films</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book Now</a>
+    <button class="burger" id="burger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+  <div class="hero-visual">
+    <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_1_ejexdh.webp" alt="Wedding by Shree Ganesh Studio">
+    <div class="hero-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-line"></div>
+      <span>Rajkot · Gujarat</span>
+    </div>
+    <div class="hero-stat-float">
+      <div class="n">Candid</div>
+      <div class="l">Moments · Preserved Forever</div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="hs-line"></div>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <p class="hero-kicker">Wedding Photography &amp; Films</p>
+    <h1 class="hero-h1">
+      We Capture<br>
+      <em>Emotions,</em>
+      <span class="thin">not just moments.</span>
+    </h1>
+    <p class="hero-desc">Candid · Traditional · Cinematic filmmaking for couples who believe their wedding is a story worth telling — and worth feeling, again and again.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Begin Your Story →</a>
+      <a href="#stories" class="btn-ghost">View Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="mq-inner" id="mqInner">
+    <span class="mq-item"><span class="mq-diamond"></span>Wedding Photography</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Cinematic Films</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Pre-Wedding Shoots</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Engagement Stories</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Haldi Ceremonies</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Sangeet Nights</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Reception Events</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Bride Portraits</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Wedding Photography</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Cinematic Films</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Pre-Wedding Shoots</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Engagement Stories</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Haldi Ceremonies</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Sangeet Nights</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Reception Events</span>
+    <span class="mq-item"><span class="mq-diamond"></span>Bride Portraits</span>
+  </div>
+</div>
+
+<!-- ════ ABOUT ════ -->
+<section id="about" class="section">
+  <div class="about-wrap">
+    <div class="about-visual reveal">
+      <img class="about-main" src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763665/photo_3_ahclmp.webp" alt="Shree Ganesh Studio">
+      <img class="about-float" src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763662/photo_8_y93krw.webp" alt="Detail">
+      <div class="about-tag">Since Rajkot</div>
+    </div>
+    <div>
+      <p class="s-eyebrow reveal">The Studio</p>
+      <h2 class="s-title reveal" style="color:var(--smoke);margin-bottom:.2rem;">Shree Ganesh<br><em>Studio.</em></h2>
+      <blockquote class="about-quote reveal d1">"We don't just photograph weddings — we preserve the weight of a glance, the tremor in a hand, the quiet before the vows."</blockquote>
+      <p class="s-body reveal d2">Based in Rajkot, Shree Ganesh Studio specialises in wedding photography and filmmaking that is candid, traditional, and cinematic — all at once. We believe your memories deserve to be felt, not just seen.</p>
+      <div class="about-meta reveal d3">
+        <div class="about-meta-item">
+          <span>Specialty</span>
+          <span>Candid &amp; Cinematic</span>
+        </div>
+        <div class="about-meta-item">
+          <span>Based In</span>
+          <span>Rajkot, Gujarat</span>
+        </div>
+        <div class="about-meta-item">
+          <span>Contact</span>
+          <span>+91 96383 41464</span>
+        </div>
+      </div>
+      <div style="margin-top:3rem;" class="reveal d4">
+        <a href="#contact" class="btn-primary">Book a Consultation →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════ STORIES ════ -->
+<section id="stories" class="section" style="padding-bottom:0;">
+  <div class="stories-top">
+    <div class="reveal">
+      <p class="s-eyebrow">The Portfolio</p>
+      <h2 class="s-title" style="color:var(--smoke);">Stories<br><em>We Tell</em></h2>
+    </div>
+    <p class="s-body reveal d1" style="text-align:right;max-width:340px;">Each chapter holds ten frames. Step inside any story and feel the day as it was.</p>
+  </div>
+
+  <div class="stories-grid reveal">
+    <div class="story-card" onclick="openLightbox('wedding')">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_1_ejexdh.webp" alt="Wedding">
+      <div class="story-over">
+        <div class="story-num">01 —</div>
+        <h3 class="story-title">Wedding</h3>
+        <div class="story-action">Open Gallery →</div>
+      </div>
+    </div>
+    <div class="story-card" onclick="openLightbox('prewedding')">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_6_gfdt1j.webp" alt="Pre-Wedding">
+      <div class="story-over">
+        <div class="story-num">02 —</div>
+        <h3 class="story-title">Pre-Wedding</h3>
+        <div class="story-action">Open Gallery →</div>
+      </div>
+    </div>
+    <div class="story-card" onclick="openLightbox('engagement')">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763662/photo_8_y93krw.webp" alt="Engagement">
+      <div class="story-over">
+        <div class="story-num">03 —</div>
+        <h3 class="story-title">Engagement</h3>
+        <div class="story-action">Open Gallery →</div>
+      </div>
+    </div>
+    <div class="story-card" onclick="openLightbox('haldi')">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763658/photo_2_vq1o0i.webp" alt="Haldi">
+      <div class="story-over">
+        <div class="story-num">04 —</div>
+        <h3 class="story-title">Haldi</h3>
+        <div class="story-action">Open Gallery →</div>
+      </div>
+    </div>
+    <div class="story-card" onclick="openLightbox('sangeet')">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763674/photo_7_exgihg.webp" alt="Sangeet">
+      <div class="story-over">
+        <div class="story-num">05 —</div>
+        <h3 class="story-title">Sangeet</h3>
+        <div class="story-action">Open Gallery →</div>
+      </div>
+    </div>
+    <div class="story-card" onclick="openLightbox('reception')">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763715/photo_14_jrw06a.webp" alt="Reception">
+      <div class="story-over">
+        <div class="story-num">06 —</div>
+        <h3 class="story-title">Reception</h3>
+        <div class="story-action">Open Gallery →</div>
+      </div>
+    </div>
+    <div class="story-card" onclick="openLightbox('bride')">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763665/photo_3_ahclmp.webp" alt="Bride">
+      <div class="story-over">
+        <div class="story-num">07 —</div>
+        <h3 class="story-title">Bride Portraits</h3>
+        <div class="story-action">Open Gallery →</div>
+      </div>
+    </div>
+    <div class="story-ph">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <p>More Stories<br><small style="opacity:.5;font-size:.85em;">To be added by Admin</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <div class="lb-bar">
+    <div class="lb-info">
+      <h3 id="lbTitle">Wedding</h3>
+      <p id="lbCat">10 Frames · Shree Ganesh Studio</p>
+    </div>
+    <button class="lb-close" onclick="closeLightbox()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="lb-grid" id="lbGrid"></div>
+</div>
+
+<!-- FULLSCREEN VIEWER -->
+<div id="imgViewer" onclick="closeViewer()">
+  <img id="ivImg" src="" alt="">
+  <button class="iv-close" onclick="closeViewer(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+
+<!-- ════ SIGNATURE MOMENT ════ -->
+<section id="signature">
+  <div class="sig-inner">
+    <div class="sig-text reveal">
+      <p class="s-eyebrow">Our Philosophy</p>
+      <p class="sig-pull">A wedding is not a collection of photographs.<br><strong>It is a feeling</strong> — the warmth of marigolds, the weight of silence before a vow, the laugh your grandmother will remember for years.</p>
+      <p class="sig-caption">Shree Ganesh Studio · Rajkot · candid@shriganeshstudiorajkot@gmail.com</p>
+    </div>
+    <div class="sig-visual">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763674/photo_7_exgihg.webp" alt="Sangeet Night">
+    </div>
+  </div>
+</section>
+
+<!-- ════ GALLERY SCROLL ════ -->
+<section id="gallery-snap">
+  <div class="gsnap-head reveal">
+    <p class="s-eyebrow">At A Glance</p>
+    <h2 class="s-title" style="color:var(--smoke);margin-bottom:.8rem;">Twenty frames.<br><em>One heartbeat.</em></h2>
+    <p class="s-body" style="margin-top:.8rem;">Hover to pause. Let each image land.</p>
+  </div>
+  <div class="gsnap-wrap">
+    <div class="gsnap-fade-l"></div>
+    <div class="gsnap-fade-r"></div>
+    <div class="gsnap-track" id="gsnapTrack">
+      <!-- SET A — 13 real + 7 placeholders -->
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_1_ejexdh.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763658/photo_2_vq1o0i.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763665/photo_3_ahclmp.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_6_gfdt1j.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763674/photo_7_exgihg.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763662/photo_8_y93krw.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763715/photo_14_jrw06a.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_1_ejexdh.webp" alt="" style="object-position:center 30%;"></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763658/photo_2_vq1o0i.webp" alt="" style="object-position:70% center;"></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763665/photo_3_ahclmp.webp" alt="" style="object-position:center 70%;"></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_6_gfdt1j.webp" alt="" style="object-position:30% center;"></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763674/photo_7_exgihg.webp" alt="" style="object-position:center 20%;"></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763662/photo_8_y93krw.webp" alt="" style="object-position:80% center;"></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 14<br>Add via Admin</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 15<br>Add via Admin</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 16<br>Add via Admin</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 17<br>Add via Admin</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 18<br>Add via Admin</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 19<br>Add via Admin</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 20<br>Add via Admin</span></div></div>
+      <!-- SET B (duplicate for loop) -->
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_1_ejexdh.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763658/photo_2_vq1o0i.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763665/photo_3_ahclmp.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_6_gfdt1j.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763674/photo_7_exgihg.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763662/photo_8_y93krw.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763715/photo_14_jrw06a.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_1_ejexdh.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763658/photo_2_vq1o0i.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763665/photo_3_ahclmp.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_6_gfdt1j.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763674/photo_7_exgihg.webp" alt=""></div>
+      <div class="gsnap-item"><img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763662/photo_8_y93krw.webp" alt=""></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 14</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 15</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 16</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 17</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 18</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 19</span></div></div>
+      <div class="gsnap-item"><div class="gsnap-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Photo 20</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FILMS ════ -->
+<section id="films" class="section">
+  <div class="films-top">
+    <div class="reveal">
+      <p class="s-eyebrow">Cinema</p>
+      <h2 class="s-title" style="color:var(--smoke);">Our <em>Films</em></h2>
+    </div>
+    <p class="s-body reveal d1" style="text-align:right;max-width:320px;">Color-graded, scored, and edited like a short film. Every couple gets their own cinema.</p>
+  </div>
+  <div class="films-grid reveal">
+    <!-- Film 1 — Admin to add YouTube/Vimeo link -->
+    <div class="film-card" id="film1" onclick="playFilm(1)">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_1_ejexdh.webp" alt="Film 1">
+      <div class="film-center">
+        <div class="film-play">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        </div>
+      </div>
+      <div class="film-bottom">
+        <p class="film-title">Wedding Film — 01</p>
+        <p class="film-sub">Rajkot · 2024</p>
+      </div>
+    </div>
+    <!-- Film 2 -->
+    <div class="film-card" id="film2" onclick="playFilm(2)">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763674/photo_7_exgihg.webp" alt="Film 2">
+      <div class="film-center">
+        <div class="film-play">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        </div>
+      </div>
+      <div class="film-bottom">
+        <p class="film-title">Wedding Film — 02</p>
+        <p class="film-sub">Rajkot · 2025</p>
+      </div>
+    </div>
+    <!-- Film 3 -->
+    <div class="film-card" id="film3" onclick="playFilm(3)">
+      <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763715/photo_14_jrw06a.webp" alt="Film 3">
+      <div class="film-center">
+        <div class="film-play">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        </div>
+      </div>
+      <div class="film-bottom">
+        <p class="film-title">Wedding Film — 03</p>
+        <p class="film-sub">Rajkot · 2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TESTIMONIALS ════ -->
+<section id="testimonials" class="section" style="padding-bottom:0;padding-left:0;padding-right:0;">
+  <div class="testi-head reveal">
+    <p class="s-eyebrow">What They Feel</p>
+    <h2 class="s-title" style="color:var(--smoke);">Words From <em>The Heart</em></h2>
+  </div>
+  <div class="testi-outer">
+    <div class="testi-fade-l"></div>
+    <div class="testi-fade-r"></div>
+    <div class="testi-track" id="testiTrack">
+      <!-- SET A -->
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">Akshit and the team felt invisible during the wedding — and yet they captured everything. The film made my mother cry. That is the only measure that matters.</p><div class="testi-author"><div class="testi-av">P</div><div><p class="testi-name">Priya &amp; Raj</p><p class="testi-ev">Wedding · Rajkot, 2024</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">Our pre-wedding shoot in the city felt like a Bollywood film set. Shree Ganesh Studio has a vision that turns ordinary moments into art. We are forever grateful.</p><div class="testi-author"><div class="testi-av">S</div><div><p class="testi-name">Simran &amp; Kiran</p><p class="testi-ev">Pre-Wedding · Saurashtra, 2025</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">The haldi photographs look like paintings. Every colour, every laugh, every tear — preserved perfectly. We scroll through them every anniversary.</p><div class="testi-author"><div class="testi-av">A</div><div><p class="testi-name">Anjali &amp; Dev</p><p class="testi-ev">Full Wedding · Rajkot, 2025</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">From the engagement to the reception, not a single moment was missed. The cinematic film is something our children will show their children. Truly outstanding.</p><div class="testi-author"><div class="testi-av">N</div><div><p class="testi-name">Neha &amp; Vikram</p><p class="testi-ev">Cinematic Film · Rajkot, 2025</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">I looked at one photo of myself and didn't recognise how beautiful I looked. Shree Ganesh Studio sees something in you that you haven't seen yourself.</p><div class="testi-author"><div class="testi-av">M</div><div><p class="testi-name">Meera &amp; Gaurav</p><p class="testi-ev">Bride Portrait · Rajkot, 2025</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">The sangeet night photos are electric — the energy, the colours, the joy — all of it alive in every single frame. This is what photography should feel like.</p><div class="testi-author"><div class="testi-av">R</div><div><p class="testi-name">Riya &amp; Aryan</p><p class="testi-ev">Sangeet · Rajkot, 2025</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <!-- SET B (duplicate) -->
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">Akshit and the team felt invisible during the wedding — and yet they captured everything. The film made my mother cry. That is the only measure that matters.</p><div class="testi-author"><div class="testi-av">P</div><div><p class="testi-name">Priya &amp; Raj</p><p class="testi-ev">Wedding · Rajkot, 2024</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">Our pre-wedding shoot in the city felt like a Bollywood film set. Shree Ganesh Studio has a vision that turns ordinary moments into art. We are forever grateful.</p><div class="testi-author"><div class="testi-av">S</div><div><p class="testi-name">Simran &amp; Kiran</p><p class="testi-ev">Pre-Wedding · Saurashtra, 2025</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">The haldi photographs look like paintings. Every colour, every laugh, every tear — preserved perfectly. We scroll through them every anniversary.</p><div class="testi-author"><div class="testi-av">A</div><div><p class="testi-name">Anjali &amp; Dev</p><p class="testi-ev">Full Wedding · Rajkot, 2025</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">From the engagement to the reception, not a single moment was missed. The cinematic film is something our children will show their children. Truly outstanding.</p><div class="testi-author"><div class="testi-av">N</div><div><p class="testi-name">Neha &amp; Vikram</p><p class="testi-ev">Cinematic Film · Rajkot, 2025</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">I looked at one photo of myself and didn't recognise how beautiful I looked. Shree Ganesh Studio sees something in you that you haven't seen yourself.</p><div class="testi-author"><div class="testi-av">M</div><div><p class="testi-name">Meera &amp; Gaurav</p><p class="testi-ev">Bride Portrait · Rajkot, 2025</p><p class="testi-stars">★★★★★</p></div></div></div>
+      <div class="testi-card"><div class="testi-quote-mark">"</div><p class="testi-text">The sangeet night photos are electric — the energy, the colours, the joy — all of it alive in every single frame. This is what photography should feel like.</p><div class="testi-author"><div class="testi-av">R</div><div><p class="testi-name">Riya &amp; Aryan</p><p class="testi-ev">Sangeet · Rajkot, 2025</p><p class="testi-stars">★★★★★</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ STATS ════ -->
+<section id="stats">
+  <div class="stats-row">
+    <div class="stat reveal"><div class="stat-n" data-t="500">0</div><p class="stat-l">Weddings Covered</p></div>
+    <div class="stat reveal d1"><div class="stat-n" data-t="1010">0</div><p class="stat-l">Instagram Followers</p></div>
+    <div class="stat reveal d2"><div class="stat-n" data-t="7" data-s="+">0</div><p class="stat-l">Event Types</p></div>
+    <div class="stat reveal d3"><div class="stat-n" data-t="100" data-s="%">0</div><p class="stat-l">Happy Families</p></div>
+  </div>
+</section>
+
+<!-- ════ CONTACT ════ -->
+<section id="contact" style="padding:0;">
+  <div class="contact-vis">
+    <img src="https://res.cloudinary.com/damqem9ja/image/upload/v1781763662/photo_8_y93krw.webp" alt="Contact">
+    <div class="contact-vis-over">
+      <div class="avail-tag">Now Booking 2025–2026</div>
+      <h2 class="contact-vis-h">Your story deserves<br>to be told <em>beautifully.</em></h2>
+    </div>
+  </div>
+  <div class="contact-form-side">
+    <p class="s-eyebrow reveal">Get In Touch</p>
+    <h2 class="s-title reveal" style="color:var(--smoke);margin-bottom:2.8rem;">Begin <em>Your Story</em></h2>
+    <form onsubmit="handleForm(event)">
+      <div class="form-row">
+        <div class="fg reveal"><label>Your Name</label><input type="text" placeholder="Bride / Groom Name" required></div>
+        <div class="fg reveal d1"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+      </div>
+      <div class="form-row">
+        <div class="fg reveal"><label>Wedding Date</label><input type="date"></div>
+        <div class="fg reveal d1"><label>Location</label><input type="text" placeholder="Rajkot, Surat, Ahmedabad…"></div>
+      </div>
+      <div class="fg reveal" style="margin-bottom:1.2rem;">
+        <label>Event Type <span style="color:rgba(200,134,58,.4);font-size:.48rem;letter-spacing:.2em;">(Select all that apply)</span></label>
+        <div class="ev-tags">
+          <span class="ev-tag" onclick="toggleTag(this)">Wedding</span>
+          <span class="ev-tag" onclick="toggleTag(this)">Pre-Wedding</span>
+          <span class="ev-tag" onclick="toggleTag(this)">Engagement</span>
+          <span class="ev-tag" onclick="toggleTag(this)">Haldi</span>
+          <span class="ev-tag" onclick="toggleTag(this)">Sangeet</span>
+          <span class="ev-tag" onclick="toggleTag(this)">Mehendi</span>
+          <span class="ev-tag" onclick="toggleTag(this)">Reception</span>
+          <span class="ev-tag" onclick="toggleTag(this)">Cinematic Film</span>
+        </div>
+        <input type="hidden" id="eventsHidden" name="events">
+      </div>
+      <div class="fg reveal" style="margin-bottom:0;">
+        <label>Your Story</label>
+        <textarea placeholder="Tell us a little about your love story and what you're dreaming of…"></textarea>
+      </div>
+      <button type="submit" class="form-submit reveal">Send My Story →</button>
+    </form>
+    <div class="contact-direct reveal d2">
+      <p>Or reach us directly</p>
+      <a href="tel:9638341464">📞 +91 96383 41464</a>
+      <a href="tel:9638341464">💬 WhatsApp — +91 96383 41464</a>
+      <a href="mailto:shriganeshstudiorajkot@gmail.com">✉ shriganeshstudiorajkot@gmail.com</a>
+      <a href="https://www.instagram.com/_shri_ganesh_studio_" target="_blank">◎ Instagram — @_shri_ganesh_studio_</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="f-brand">Shree Ganesh Studio</div>
+      <div class="f-sub">See The World Differently</div>
+      <p class="f-desc">Wedding Photography &amp; Films. Candid · Traditional · Cinematic. Based in Rajkot, Gujarat.</p>
+      <div class="f-socials">
+        <a href="https://www.instagram.com/_shri_ganesh_studio_" target="_blank" class="f-soc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+        </a>
+        <a href="tel:9638341464" class="f-soc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19 19.5 19.5 0 0 1 5.2 13 19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.8.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 2 .6 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        </a>
+        <a href="mailto:shriganeshstudiorajkot@gmail.com" class="f-soc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#stories">Wedding Photography</a></li>
+        <li><a href="#films">Cinematic Films</a></li>
+        <li><a href="#stories">Pre-Wedding Shoots</a></li>
+        <li><a href="#stories">Engagement</a></li>
+        <li><a href="#stories">Haldi &amp; Sangeet</a></li>
+        <li><a href="#stories">Bride Portraits</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stories">Portfolio</a></li>
+        <li><a href="#gallery-snap">Gallery</a></li>
+        <li><a href="#films">Films</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Book Now</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:9638341464">+91 96383 41464</a></li>
+        <li><a href="mailto:shriganeshstudiorajkot@gmail.com">shriganeshstudiorajkot<br>@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/_shri_ganesh_studio_" target="_blank">@_shri_ganesh_studio_</a></li>
+        <li><a href="/admin.html" style="color:rgba(200,134,58,.35);">Admin Portal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Shree Ganesh Studio · All Rights Reserved · Rajkot, Gujarat</p>
+    <p><a href="tel:9638341464">+91 96383 41464</a></p>
+  </div>
+</footer>
+
+<script>
+// ── LOADER
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('gone'),2600));
+
+// ── NAV
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>navEl.classList.toggle('scrolled',window.scrollY>60));
+
+// ── DRAWER
+function toggleDrawer(){
+  const d=document.getElementById('drawer');
+  d.classList.toggle('open');
+  const spans=document.getElementById('burger').querySelectorAll('span');
+  if(d.classList.contains('open')){
+    spans[0].style.cssText='transform:rotate(45deg) translate(4px,4px)';
+    spans[1].style.opacity='0';
+    spans[2].style.cssText='transform:rotate(-45deg) translate(4px,-4px)';
+  } else {
+    spans.forEach(s=>{s.style.cssText='';});
+  }
+}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');}
+
+// ── REVEAL
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ── LIGHTBOX DATA
+const phSVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`;
+const lbData={
+  wedding:{
+    title:'Wedding',
+    cat:'Wedding Photography · 10 Frames',
+    imgs:[
+      'https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_1_ejexdh.webp',
+      'https://res.cloudinary.com/damqem9ja/image/upload/v1781763658/photo_2_vq1o0i.webp',
+    ]
+  },
+  prewedding:{
+    title:'Pre-Wedding',
+    cat:'Pre-Wedding Shoots · 10 Frames',
+    imgs:[
+      'https://res.cloudinary.com/damqem9ja/image/upload/v1781763680/photo_6_gfdt1j.webp',
+    ]
+  },
+  engagement:{
+    title:'Engagement',
+    cat:'Engagement Stories · 10 Frames',
+    imgs:[
+      'https://res.cloudinary.com/damqem9ja/image/upload/v1781763662/photo_8_y93krw.webp',
+    ]
+  },
+  haldi:{
+    title:'Haldi',
+    cat:'Haldi Ceremony · 10 Frames',
+    imgs:[
+      'https://res.cloudinary.com/damqem9ja/image/upload/v1781763658/photo_2_vq1o0i.webp',
+    ]
+  },
+  sangeet:{
+    title:'Sangeet',
+    cat:'Sangeet Night · 10 Frames',
+    imgs:[
+      'https://res.cloudinary.com/damqem9ja/image/upload/v1781763674/photo_7_exgihg.webp',
+    ]
+  },
+  reception:{
+    title:'Reception',
+    cat:'Reception Events · 10 Frames',
+    imgs:[
+      'https://res.cloudinary.com/damqem9ja/image/upload/v1781763715/photo_14_jrw06a.webp',
+    ]
+  },
+  bride:{
+    title:'Bride Portraits',
+    cat:'Bride Photography · 10 Frames',
+    imgs:[
+      'https://res.cloudinary.com/damqem9ja/image/upload/v1781763665/photo_3_ahclmp.webp',
+    ]
+  }
+};
+
+function openLightbox(cat){
+  const d=lbData[cat];
+  if(!d)return;
+  document.getElementById('lbTitle').textContent=d.title;
+  document.getElementById('lbCat').textContent=d.cat;
+  const grid=document.getElementById('lbGrid');
+  grid.innerHTML='';
+  for(let i=0;i<10;i++){
+    if(i<d.imgs.length){
+      const src=d.imgs[i];
+      grid.innerHTML+=`<div class="lb-cell" onclick="openViewer('${src}')"><img src="${src}" alt="${d.title} ${i+1}" loading="lazy"></div>`;
+    } else {
+      grid.innerHTML+=`<div class="lb-cell"><div class="lb-ph">${phSVG}<span>Photo ${i+1}<br>Add via Admin</span></div></div>`;
+    }
+  }
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function openViewer(src){
+  document.getElementById('ivImg').src=src;
+  document.getElementById('imgViewer').classList.add('open');
+}
+function closeViewer(e){
+  if(!e||e.target===document.getElementById('imgViewer')||e.currentTarget.classList.contains('iv-close')){
+    document.getElementById('imgViewer').classList.remove('open');
+    document.getElementById('ivImg').src='';
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeLightbox();closeViewer();}
+});
+
+// ── FILM PLAYER (Admin adds YouTube embed URLs to filmUrls)
+const filmUrls={   1:'https://res.cloudinary.com/damqem9ja/video/upload/v1781767318/video_2_fedliv.mp4',   2:'https://res.cloudinary.com/damqem9ja/video/upload/v1781767283/video_1_ziwuov.mp4',   3:'https://res.cloudinary.com/damqem9ja/video/upload/v1781767087/video_3_eyp3c4.mp4' };
+function playFilm(n){
+  const url=filmUrls[n];
+  if(!url){alert('Film link to be added by Admin.');return;}
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;z-index:4000;background:rgba(12,11,9,.97);display:flex;align-items:center;justify-content:center;';
+  overlay.innerHTML=`<video src="${url}" controls autoplay style="max-width:90vw;max-height:90vh;outline:none;"></video><button onclick="this.parentElement.remove();document.body.style.overflow='';" style="position:absolute;top:2rem;right:2rem;width:44px;height:44px;border:1px solid rgba(255,255,255,.2);background:none;cursor:pointer;color:#F7F4EF;font-size:1.2rem;">✕</button>`;
+  document.body.appendChild(overlay);
+  document.body.style.overflow='hidden';
+}
+
+// ── STATS COUNTER
+function animCount(el){
+  const t=parseInt(el.dataset.t),s=el.dataset.s||'';
+  let c=0;
+  const step=t/(2000/16);
+  const iv=setInterval(()=>{
+    c+=step;
+    if(c>=t){c=t;clearInterval(iv);}
+    el.textContent=(t>=1000)?(c>=1000?(c/1000).toFixed(1)+'K':Math.round(c)):Math.round(c)+s;
+  },16);
+}
+const co=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){animCount(x.target);co.unobserve(x.target);}}),{threshold:.5});
+document.querySelectorAll('[data-t]').forEach(el=>co.observe(el));
+
+// ── EVENT TAGS
+function toggleTag(el){
+  el.classList.toggle('sel');
+  document.getElementById('eventsHidden').value=[...document.querySelectorAll('.ev-tag.sel')].map(t=>t.textContent).join(', ');
+}
+
+// ── FORM
+function handleForm(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='Story Received ✓';
+  btn.style.background='#3a6a3a';
+  setTimeout(()=>{btn.textContent='Send My Story →';btn.style.background='';},3500);
+}
+</script>
+</body>
+</html>
